@@ -10,19 +10,7 @@ Chrome(Firefoxに互換性あり?)の**閲覧履歴を表示・検索・分析**
 
 このプログラムをコンパイルするには、SQLite3の開発ライブラリが必要です。
 
-```bash
-#On Ubuntu/debian
-sudo apt update
-
-sudo apt install libsqlite3-dev
-sudo apt install libreadline-dev
-```
-
-インストール後、以下のコマンドでコンパイルし、実行ファイルを生成します。
-
-```bash
-gcc main.c count.c search.c -o chrome_history -lsqlite3 -lreadline
-```
+付属のMakefileでbuildしてください。
 
 ## 使い方
 
