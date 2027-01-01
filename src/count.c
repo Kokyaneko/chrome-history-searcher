@@ -19,9 +19,14 @@ D_PER* count_m(ChromeHistory* dbs[MAX_HISTORY_NUMBER],const int data_number){
     int domain_number = 0;
 
     int i=0;
-    for(i;i<data_number;i++){
-        if(dbs[i]==NULL)continue;//memory check
-        if(strstr(dbs[i]->url,"file://") != NULL)continue;//ignore urls:"file://"
+    for(;i<data_number;i++){
+        if(dbs[i]==NULL) continue;//memory check
+        if(strstr(dbs[i]->url,"file://") != NULL){
+            continue;// ignore urls: "file://"
+        }
+        if(strstr(dbs[i]->url,"chrome://") != NULL){
+            continue;// ignore urls: "chrome//"
+        }
         const char *start = strstr(dbs[i]->url,"://");
         if(start){
             start+=3;//get forward the pointer as many as "://"
